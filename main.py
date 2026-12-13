@@ -9,8 +9,6 @@ import asyncio
 from fabrica import crear_cliente, generar_con_reintentos
 from schemas import ChatMessage, GenerationParams
 
-print("El proyecto funciona")
-
 async def main():
     try:
         cliente = crear_cliente()
