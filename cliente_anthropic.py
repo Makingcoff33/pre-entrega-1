@@ -36,7 +36,8 @@ class AnthropicClient(BaseLLMClient):
             max_tokens=params.max_tokens,  # en Anthropic es obligatorio
             # Ojo: la API actual de Anthropic ya no acepta temperature, por eso no lo mandamos
         )
-        texto = resp.content[0].text  # en Anthropic el texto viene en content[0].text
+        # La respuesta puede traer bloques de razonamiento además del texto: nos quedamos con el texto
+        texto = "".join(b.text for b in resp.content if b.type == "text")
         return ModelResponse(provider="anthropic", content=texto)
 
     async def stream(self, messages, params):
